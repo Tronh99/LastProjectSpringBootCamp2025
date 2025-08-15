@@ -41,7 +41,17 @@ public class VehicleService {
 			vehicle.setModel(vehicleDetails.getModel());
 			vehicle.setModelYear(vehicleDetails.getModelYear());
 			vehicle.setVin(vehicleDetails.getVin());
-			return vehicleRepository.save(vehicle);
+			vehicle.setLocation(vehicleDetails.getLocation());
+			vehicle.setStatus(vehicleDetails.getStatus());
+			
+			try {
+				return vehicleRepository.save(vehicle);
+			} catch (DataIntegrityViolationException ex) {
+				if (ex.getMessage() != null && ex.getMessage().toLowerCase().contains("vin")) {
+					throw new DuplicateVinException(vehicleDetails.getVin());
+				}
+				throw ex;
+			}
 		}).orElseThrow(() -> new RuntimeException("Vehicle not found with id " + id));
 	}
 
