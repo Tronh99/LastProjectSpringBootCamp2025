@@ -56,6 +56,7 @@ public class VehicleController {
 
 	private VehicleDTO toDTO(Vehicle vehicle) {
 		return new VehicleDTO(
+			vehicle.getId(),
 			vehicle.getVin(),
 			vehicle.getMake(),
 			vehicle.getModel(),
